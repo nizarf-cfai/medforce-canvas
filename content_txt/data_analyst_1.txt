@@ -1,0 +1,7 @@
+Retrieve EHR notes on patient by collecting longitudinal records stored under standardized filenames. The available files span from February 2024 through March 2026, representing multiple episodes of care. Specifically:
+EHR-MC-001001-20240215-01.txt documents an early consultation in February 2024.
+EHR-MC-001001-20240620-01.txt and EHR-MC-001001-20241105-01.txt capture follow-up visits later in 2024, showing progression and monitoring.
+EHR-MC-001001-20250120-01.txt and EHR-MC-001001-20250510-01.txt provide continuity into 2025, covering both routine review and specialist summary.
+EHR-MC-001001-20250825-01.txt contains a comprehensive mid-year assessment.
+EHR-MC-001001-20260201-01.txt and EHR-MC-001001-20260315-01.txt document the most recent encounters, including updated clinical observations.
+Together, these files form a chronological trail of the patient’s healthcare journey, capturing notes from initial presentation through subsequent reviews and evaluations. By aggregating them, the system reconstructs a coherent timeline of the patient’s medical history for further analysis.

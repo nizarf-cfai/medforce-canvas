@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canvas Board - Miro-like Interface</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Lottie Animation Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+    <script type="module" src="script.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Toolbar -->
+        <div class="toolbar">
+            <div class="toolbar-section">
+                <button id="addBox" class="btn btn-primary">Add Box</button>
+                <button id="zoomIn" class="btn">Zoom In</button>
+                <button id="zoomOut" class="btn">Zoom Out</button>
+                <button id="resetView" class="btn">Reset View</button>
+            </div>
+            <div class="toolbar-section">
+                <input type="text" id="itemIdInput" placeholder="Enter item ID to focus" class="input">
+                <button id="focusItem" class="btn btn-secondary">Focus Item</button>
+            </div>
+        </div>
+
+        <!-- Canvas Container -->
+        <div class="canvas-container" id="canvasContainer">
+            <div class="canvas" id="canvas">
+                <!-- SVG for arrows -->
+                <svg class="arrows-svg" id="arrowsSvg">
+                    <!-- Arrows will be dynamically added here -->
+                </svg>
+                <!-- Boxes will be dynamically added here -->
+            </div>
+        </div>
+
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <span id="zoomLevel">Zoom: 100%</span>
+            <span id="itemCount">Items: 0</span>
+            <span id="viewportInfo">Viewport: 0, 0</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

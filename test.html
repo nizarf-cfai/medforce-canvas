@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canvas Board - API Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            background: #0078d4;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #106ebe;
+        }
+        input, select {
+            padding: 8px;
+            margin: 5px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        select {
+            min-width: 80px;
+        }
+        .result {
+            margin-top: 10px;
+            padding: 10px;
+            background: #f5f5f5;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>Canvas Board API Test</h1>
+    <p>Use this page to test the API endpoints for the Canvas Board.</p>
+    
+    <div class="test-section">
+        <h3>Focus on Item</h3>
+        <p>Enter a box ID to focus on it in the canvas:</p>
+        <input type="text" id="focusItemId" placeholder="Enter box ID (e.g., 1)" value="1">
+        <button onclick="focusOnItem()">Focus on Item</button>
+        <div id="focusResult" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>Add New Box</h3>
+        <p>Create a new box on the canvas:</p>
+        <input type="number" id="boxX" placeholder="X position" value="300">
+        <input type="number" id="boxY" placeholder="Y position" value="200">
+        <input type="text" id="boxTitle" placeholder="Box title" value="Test Box">
+        <input type="text" id="boxContent" placeholder="Box content" value="This is a test box">
+        <input type="color" id="boxColor" value="#E5F3FF" title="Box color">
+        <button onclick="addBox()">Add Box</button>
+        <div id="addResult" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>Get All Boxes</h3>
+        <p>Retrieve all boxes from the canvas:</p>
+        <button onclick="getAllBoxes()">Get All Boxes</button>
+        <div id="getResult" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>Get All Connections</h3>
+        <p>Retrieve all connections from the canvas:</p>
+        <button onclick="getAllConnections()">Get All Connections</button>
+        <div id="getConnectionsResult" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>Delete Box</h3>
+        <p>Delete a box by ID:</p>
+        <input type="text" id="deleteItemId" placeholder="Enter box ID to delete" value="1">
+        <button onclick="deleteBox()">Delete Box</button>
+        <div id="deleteResult" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>Create Connection</h3>
+        <p>Connect two boxes with an arrow:</p>
+        <input type="text" id="fromBoxId" placeholder="From box ID" value="1">
+        <select id="fromSide">
+            <option value="right">Right</option>
+            <option value="left">Left</option>
+            <option value="top">Top</option>
+            <option value="bottom">Bottom</option>
+        </select>
+        <span>→</span>
+        <input type="text" id="toBoxId" placeholder="To box ID" value="2">
+        <select id="toSide">
+            <option value="left">Left</option>
+            <option value="right">Right</option>
+            <option value="top">Top</option>
+            <option value="bottom">Bottom</option>
+        </select>
+        <button onclick="createConnection()">Create Connection</button>
+        <div id="connectionResult" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>Delete Connection</h3>
+        <p>Delete a connection by ID:</p>
+        <input type="text" id="deleteConnectionId" placeholder="Enter connection ID to delete" value="conn-1">
+        <button onclick="deleteConnection()">Delete Connection</button>
+        <div id="deleteConnectionResult" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>Add List Item to Box</h3>
+        <p>Add items to a specific box:</p>
+        <input type="text" id="listBoxId" placeholder="Box ID" value="1">
+        <input type="text" id="listItemText" placeholder="Item text" value="Patient Name">
+        <select id="listItemPriority">
+            <option value="low">Low Priority</option>
+            <option value="medium" selected>Medium Priority</option>
+            <option value="high">High Priority</option>
+        </select>
+        <select id="listItemStatus">
+            <option value="active" selected>Active</option>
+            <option value="completed">Completed</option>
+        </select>
+        <button onclick="addListItem()">Add List Item</button>
+        <div id="listItemResult" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>External Data Management</h3>
+        <p>Merge patient and source data into canvas:</p>
+        <button onclick="getExternalDataStatus()">Check External Data Status</button>
+        <button onclick="mergeExternalData()">Merge All External Data</button>
+        <div id="externalDataResult" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>Content Management</h3>
+        <p>Refresh box content from file paths:</p>
+        <button onclick="refreshAllContent()">Refresh All Box Content</button>
+        <button onclick="refreshSpecificBox()">Refresh Specific Box</button>
+        <input type="text" id="refreshBoxId" placeholder="Box ID (e.g., data-analyst-1)" style="width: 200px; margin: 5px;">
+        <div id="contentResult" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>Chart Management</h3>
+        <p>Add interactive charts to boxes:</p>
+        <button onclick="addBarChart()">Add Bar Chart to Box</button>
+        <button onclick="addLineChart()">Add Line Chart to Box</button>
+        <button onclick="removeChart()">Remove Chart from Box</button>
+        <input type="text" id="chartBoxId" placeholder="Box ID for chart" style="width: 200px; margin: 5px;">
+        <div id="chartResult" class="result"></div>
+
+        <h3>Lottie Animation Management</h3>
+        <p>Add beautiful Lottie animations to boxes:</p>
+        <button onclick="addLottieAnimation()">Add Lottie Animation</button>
+        <button onclick="playLottieAnimation()">Play Animation</button>
+        <button onclick="removeLottieAnimation()">Remove Animation</button>
+        <input type="text" id="lottieBoxId" placeholder="Box ID for Lottie" style="width: 200px; margin: 5px;">
+        <div id="lottieResult" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>Canvas Data Management</h3>
+        <p>Manage the complete canvas data:</p>
+        <button onclick="getCanvasData()">Get Complete Canvas Data</button>
+        <button onclick="saveCanvasData()">Save Canvas Data</button>
+        <div id="canvasDataResult" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>Open Canvas Board</h3>
+        <p>Open the main canvas board in a new window:</p>
+        <button onclick="openCanvas()">Open Canvas Board</button>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:3001/api';
+        
+        async function focusOnItem() {
+            const itemId = document.getElementById('focusItemId').value;
+            const resultDiv = document.getElementById('focusResult');
+            
+            try {
+                const response = await fetch(`${API_BASE}/focus-item`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ itemId })
+                });
+                
+                const data = await response.json();
+                resultDiv.textContent = JSON.stringify(data, null, 2);
+                
+                if (data.success) {
+                    resultDiv.style.background = '#d4edda';
+                    resultDiv.style.border = '1px solid #c3e6cb';
+                } else {
+                    resultDiv.style.background = '#f8d7da';
+                    resultDiv.style.border = '1px solid #f5c6cb';
+                }
+            } catch (error) {
+                resultDiv.textContent = `Error: ${error.message}`;
+                resultDiv.style.background = '#f8d7da';
+                resultDiv.style.border = '1px solid #f5c6cb';
+            }
+        }
+        
+        async function addBox() {
+            const x = parseInt(document.getElementById('boxX').value);
+            const y = parseInt(document.getElementById('boxY').value);
+            const title = document.getElementById('boxTitle').value;
+            const content = document.getElementById('boxContent').value;
+            const color = document.getElementById('boxColor').value;
+            const resultDiv = document.getElementById('addResult');
+            
+            try {
+                const response = await fetch(`${API_BASE}/add-box`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ x, y, title, content, color })
+                });
+                
+                const data = await response.json();
+                resultDiv.textContent = JSON.stringify(data, null, 2);
+                
+                if (data.success) {
+                    resultDiv.style.background = '#d4edda';
+                    resultDiv.style.border = '1px solid #c3e6cb';
+                } else {
+                    resultDiv.style.background = '#f8d7da';
+                    resultDiv.style.border = '1px solid #f5c6cb';
+                }
+            } catch (error) {
+                resultDiv.textContent = `Error: ${error.message}`;
+                resultDiv.style.background = '#f8d7da';
+                resultDiv.style.border = '1px solid #f5c6cb';
+            }
+        }
+        
+        async function getAllBoxes() {
+            const resultDiv = document.getElementById('getResult');
+            
+            try {
+                const response = await fetch(`${API_BASE}/boxes`);
+                const data = await response.json();
+                resultDiv.textContent = JSON.stringify(data, null, 2);
+                resultDiv.style.background = '#d1ecf1';
+                resultDiv.style.border = '1px solid #bee5eb';
+            } catch (error) {
+                resultDiv.textContent = `Error: ${error.message}`;
+                resultDiv.style.background = '#f8d7da';
+                resultDiv.style.border = '1px solid #f5c6cb';
+            }
+        }
+        
+        async function getAllConnections() {
+            const resultDiv = document.getElementById('getConnectionsResult');
+            
+            try {
+                const response = await fetch(`${API_BASE}/connections`);
+                const data = await response.json();
+                resultDiv.textContent = JSON.stringify(data, null, 2);
+                resultDiv.style.background = '#d1ecf1';
+                resultDiv.style.border = '1px solid #bee5eb';
+            } catch (error) {
+                resultDiv.textContent = `Error: ${error.message}`;
+                resultDiv.style.background = '#f8d7da';
+                resultDiv.style.border = '1px solid #f5c6cb';
+            }
+        }
+        
+        async function deleteBox() {
+            const itemId = document.getElementById('deleteItemId').value;
+            const resultDiv = document.getElementById('deleteResult');
+            
+            try {
+                const response = await fetch(`${API_BASE}/boxes/${itemId}`, {
+                    method: 'DELETE'
+                });
+                
+                const data = await response.json();
+                resultDiv.textContent = JSON.stringify(data, null, 2);
+                
+                if (data.success) {
+                    resultDiv.style.background = '#d4edda';
+                    resultDiv.style.border = '1px solid #c3e6cb';
+                } else {
+                    resultDiv.style.background = '#f8d7da';
+                    resultDiv.style.border = '1px solid #f5c6cb';
+                }
+            } catch (error) {
+                resultDiv.textContent = `Error: ${error.message}`;
+                resultDiv.style.background = '#f8d7da';
+                resultDiv.style.border = '1px solid #f5c6cb';
+            }
+        }
+        
+        async function createConnection() {
+            const fromBoxId = document.getElementById('fromBoxId').value;
+            const fromSide = document.getElementById('fromSide').value;
+            const toBoxId = document.getElementById('toBoxId').value;
+            const toSide = document.getElementById('toSide').value;
+            const resultDiv = document.getElementById('connectionResult');
+            
+            try {
+                const response = await fetch(`${API_BASE}/create-connection`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        fromBoxId, 
+                        fromSide, 
+                        toBoxId, 
+                        toSide 
+                    })
+                });
+                
+                const data = await response.json();
+                resultDiv.textContent = JSON.stringify(data, null, 2);
+                
+                if (data.success) {
+                    resultDiv.style.background = '#d4edda';
+                    resultDiv.style.border = '1px solid #c3e6cb';
+                } else {
+                    resultDiv.style.background = '#f8d7da';
+                    resultDiv.style.border = '1px solid #f5c6cb';
+                }
+            } catch (error) {
+                resultDiv.textContent = `Error: ${error.message}`;
+                resultDiv.style.background = '#f8d7da';
+                resultDiv.style.border = '1px solid #f5c6cb';
+            }
+        }
+        
+        async function deleteConnection() {
+            const connectionId = document.getElementById('deleteConnectionId').value;
+            const resultDiv = document.getElementById('deleteConnectionResult');
+            
+            try {
+                const response = await fetch(`${API_BASE}/connections/${connectionId}`, {
+                    method: 'DELETE'
+                });
+                
+                const data = await response.json();
+                resultDiv.textContent = JSON.stringify(data, null, 2);
+                
+                if (data.success) {
+                    resultDiv.style.background = '#d4edda';
+                    resultDiv.style.border = '1px solid #c3e6cb';
+                } else {
+                    resultDiv.style.background = '#f8d7da';
+                    resultDiv.style.border = '1px solid #f5c6cb';
+                }
+            } catch (error) {
+                resultDiv.textContent = `Error: ${error.message}`;
+                resultDiv.style.background = '#f8d7da';
+                resultDiv.style.border = '1px solid #f5c6cb';
+            }
+        }
+        
+        async function getCanvasData() {
+            const resultDiv = document.getElementById('canvasDataResult');
+            
+            try {
+                const response = await fetch(`${API_BASE}/canvas-data`);
+                const data = await response.json();
+                resultDiv.textContent = JSON.stringify(data, null, 2);
+                resultDiv.style.background = '#d1ecf1';
+                resultDiv.style.border = '1px solid #bee5eb';
+            } catch (error) {
+                resultDiv.textContent = `Error: ${error.message}`;
+                resultDiv.style.background = '#f8d7da';
+                resultDiv.style.border = '1px solid #f5c6cb';
+            }
+        }
+        
+        async function saveCanvasData() {
+            const resultDiv = document.getElementById('canvasDataResult');
+            
+            try {
+                const response = await fetch(`${API_BASE}/save-data`, {
+                    method: 'POST'
+                });
+                const data = await response.json();
+                resultDiv.textContent = JSON.stringify(data, null, 2);
+                resultDiv.style.background = '#d4edda';
+                resultDiv.style.border = '1px solid #c3e6cb';
+            } catch (error) {
+                resultDiv.textContent = `Error: ${error.message}`;
+                resultDiv.style.background = '#f8d7da';
+                resultDiv.style.border = '1px solid #f5c6cb';
+            }
+        }
+        
+        function addListItem() {
+            const boxId = document.getElementById('listBoxId').value;
+            const text = document.getElementById('listItemText').value;
+            const priority = document.getElementById('listItemPriority').value;
+            const status = document.getElementById('listItemStatus').value;
+            const resultDiv = document.getElementById('listItemResult');
+            
+            if (!boxId || !text) {
+                resultDiv.textContent = 'Please enter both Box ID and Item text';
+                resultDiv.style.background = '#f8d7da';
+                resultDiv.style.border = '1px solid #f5c6cb';
+                return;
+            }
+            
+            // Add item to the canvas (this will work if canvas is open)
+            if (window.canvasBoard) {
+                const success = window.canvasBoard.addListItem(boxId, {
+                    text: text,
+                    priority: priority,
+                    status: status
+                });
+                
+                if (success) {
+                    resultDiv.textContent = `Item added to box ${boxId}`;
+                    resultDiv.style.background = '#d4edda';
+                    resultDiv.style.border = '1px solid #c3e6cb';
+                } else {
+                    resultDiv.textContent = `Box ${boxId} not found`;
+                    resultDiv.style.background = '#f8d7da';
+                    resultDiv.style.border = '1px solid #f5c6cb';
+                }
+            } else {
+                resultDiv.textContent = 'Canvas not available. Please open the canvas first.';
+                resultDiv.style.background = '#fff3cd';
+                resultDiv.style.border = '1px solid #ffeaa7';
+            }
+        }
+        
+        async function getExternalDataStatus() {
+            const resultDiv = document.getElementById('externalDataResult');
+            
+            try {
+                const response = await fetch(`${API_BASE}/external-data-status`);
+                const data = await response.json();
+                resultDiv.textContent = JSON.stringify(data, null, 2);
+                resultDiv.style.background = '#d1ecf1';
+                resultDiv.style.border = '1px solid #bee5eb';
+            } catch (error) {
+                resultDiv.textContent = `Error: ${error.message}`;
+                resultDiv.style.background = '#f8d7da';
+                resultDiv.style.border = '1px solid #f5c6cb';
+            }
+        }
+        
+        async function mergeExternalData() {
+            const resultDiv = document.getElementById('externalDataResult');
+            
+            try {
+                const response = await fetch(`${API_BASE}/merge-external-data`, {
+                    method: 'POST'
+                });
+                const data = await response.json();
+                resultDiv.textContent = JSON.stringify(data, null, 2);
+                
+                if (data.success) {
+                    resultDiv.style.background = '#d4edda';
+                    resultDiv.style.border = '1px solid #c3e6cb';
+                } else {
+                    resultDiv.style.background = '#f8d7da';
+                    resultDiv.style.border = '1px solid #f5c6cb';
+                }
+            } catch (error) {
+                resultDiv.textContent = `Error: ${error.message}`;
+                resultDiv.style.background = '#f8d7da';
+                resultDiv.style.border = '1px solid #f5c6cb';
+            }
+        }
+        
+        async function refreshAllContent() {
+            const resultDiv = document.getElementById('contentResult');
+            
+            try {
+                const response = await fetch(`${API_BASE}/refresh-all-content`, {
+                    method: 'POST'
+                });
+                const data = await response.json();
+                resultDiv.textContent = JSON.stringify(data, null, 2);
+                
+                if (data.success) {
+                    resultDiv.style.background = '#d4edda';
+                    resultDiv.style.border = '1px solid #c3e6cb';
+                } else {
+                    resultDiv.style.background = '#f8d7da';
+                    resultDiv.style.border = '1px solid #f5c6cb';
+                }
+            } catch (error) {
+                resultDiv.textContent = `Error: ${error.message}`;
+                resultDiv.style.background = '#f8d7da';
+                resultDiv.style.border = '1px solid #f5c6cb';
+            }
+        }
+        
+        async function refreshSpecificBox() {
+            const resultDiv = document.getElementById('contentResult');
+            const boxId = document.getElementById('refreshBoxId').value;
+            
+            if (!boxId) {
+                resultDiv.textContent = 'Please enter a box ID';
+                resultDiv.style.background = '#fff3cd';
+                resultDiv.style.border = '1px solid #ffeaa7';
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE}/refresh-box-content/${boxId}`, {
+                    method: 'POST'
+                });
+                const data = await response.json();
+                resultDiv.textContent = JSON.stringify(data, null, 2);
+                
+                if (data.success) {
+                    resultDiv.style.background = '#d4edda';
+                    resultDiv.style.border = '1px solid #c3e6cb';
+                } else {
+                    resultDiv.style.background = '#f8d7da';
+                    resultDiv.style.border = '1px solid #f5c6cb';
+                }
+            } catch (error) {
+                resultDiv.textContent = `Error: ${error.message}`;
+                resultDiv.style.background = '#f8d7da';
+                resultDiv.style.border = '1px solid #f5c6cb';
+            }
+        }
+        
+        function addBarChart() {
+            const resultDiv = document.getElementById('chartResult');
+            const boxId = document.getElementById('chartBoxId').value;
+            
+            if (!boxId) {
+                resultDiv.textContent = 'Please enter a box ID';
+                resultDiv.style.background = '#fff3cd';
+                resultDiv.style.border = '1px solid #ffeaa7';
+                return;
+            }
+            
+            try {
+                // Open canvas in new window and add chart
+                const canvasWindow = window.open('http://localhost:3001', '_blank');
+                canvasWindow.addEventListener('load', () => {
+                    if (canvasWindow.canvasBoard) {
+                        canvasWindow.canvasBoard.createSampleChart(boxId);
+                        resultDiv.textContent = `Bar chart added to box ${boxId}`;
+                        resultDiv.style.background = '#d4edda';
+                        resultDiv.style.border = '1px solid #c3e6cb';
+                    }
+                });
+            } catch (error) {
+                resultDiv.textContent = `Error: ${error.message}`;
+                resultDiv.style.background = '#f8d7da';
+                resultDiv.style.border = '1px solid #f5c6cb';
+            }
+        }
+        
+        function addLineChart() {
+            const resultDiv = document.getElementById('chartResult');
+            const boxId = document.getElementById('chartBoxId').value;
+            
+            if (!boxId) {
+                resultDiv.textContent = 'Please enter a box ID';
+                resultDiv.style.background = '#fff3cd';
+                resultDiv.style.border = '1px solid #ffeaa7';
+                return;
+            }
+            
+            try {
+                // Open canvas in new window and add chart
+                const canvasWindow = window.open('http://localhost:3001', '_blank');
+                canvasWindow.addEventListener('load', () => {
+                    if (canvasWindow.canvasBoard) {
+                        canvasWindow.canvasBoard.createLineChart(boxId);
+                        resultDiv.textContent = `Line chart added to box ${boxId}`;
+                        resultDiv.style.background = '#d4edda';
+                        resultDiv.style.border = '1px solid #c3e6cb';
+                    }
+                });
+            } catch (error) {
+                resultDiv.textContent = `Error: ${error.message}`;
+                resultDiv.style.background = '#f8d7da';
+                resultDiv.style.border = '1px solid #f5c6cb';
+            }
+        }
+        
+        function removeChart() {
+            const resultDiv = document.getElementById('chartResult');
+            const boxId = document.getElementById('chartBoxId').value;
+            
+            if (!boxId) {
+                resultDiv.textContent = 'Please enter a box ID';
+                resultDiv.style.background = '#fff3cd';
+                resultDiv.style.border = '1px solid #ffeaa7';
+                return;
+            }
+            
+            try {
+                // Open canvas in new window and remove chart
+                const canvasWindow = window.open('http://localhost:3001', '_blank');
+                canvasWindow.addEventListener('load', () => {
+                    if (canvasWindow.canvasBoard) {
+                        canvasWindow.canvasBoard.removeChart(boxId);
+                        resultDiv.textContent = `Chart removed from box ${boxId}`;
+                        resultDiv.style.background = '#d4edda';
+                        resultDiv.style.border = '1px solid #c3e6cb';
+                    }
+                });
+            } catch (error) {
+                resultDiv.textContent = `Error: ${error.message}`;
+                resultDiv.style.background = '#f8d7da';
+                resultDiv.style.border = '1px solid #f5c6cb';
+            }
+        }
+        
+        function openCanvas() {
+            window.open('http://localhost:3001', '_blank');
+        }
+
+        // Lottie Animation Test Functions
+        async function addLottieAnimation() {
+            const boxId = document.getElementById('lottieBoxId').value;
+            const resultDiv = document.getElementById('lottieResult');
+            
+            if (!boxId) {
+                resultDiv.textContent = 'Please enter a box ID';
+                resultDiv.style.background = '#fff3cd';
+                resultDiv.style.border = '1px solid #ffeaa7';
+                return;
+            }
+            
+            try {
+                // Open canvas in new window and add Lottie animation
+                const canvasWindow = window.open('http://localhost:3001', '_blank');
+                canvasWindow.addEventListener('load', () => {
+                    if (canvasWindow.canvasBoard) {
+                        const lottieConfig = {
+                            path: 'canvas_data/lottie_gem.json',
+                            loop: true,
+                            autoplay: true
+                        };
+                        canvasWindow.canvasBoard.createLottieAnimation(boxId, lottieConfig);
+                        resultDiv.textContent = `Lottie animation added to box ${boxId}`;
+                        resultDiv.style.background = '#d4edda';
+                        resultDiv.style.border = '1px solid #c3e6cb';
+                    }
+                });
+            } catch (error) {
+                resultDiv.textContent = `Error: ${error.message}`;
+                resultDiv.style.background = '#f8d7da';
+                resultDiv.style.border = '1px solid #f5c6cb';
+            }
+        }
+
+        async function playLottieAnimation() {
+            const boxId = document.getElementById('lottieBoxId').value;
+            const resultDiv = document.getElementById('lottieResult');
+            
+            if (!boxId) {
+                resultDiv.textContent = 'Please enter a box ID';
+                resultDiv.style.background = '#fff3cd';
+                resultDiv.style.border = '1px solid #ffeaa7';
+                return;
+            }
+            
+            try {
+                // Open canvas in new window and play Lottie animation
+                const canvasWindow = window.open('http://localhost:3001', '_blank');
+                canvasWindow.addEventListener('load', () => {
+                    if (canvasWindow.canvasBoard) {
+                        canvasWindow.canvasBoard.playLottieAnimation(boxId);
+                        resultDiv.textContent = `Playing Lottie animation for box ${boxId}`;
+                        resultDiv.style.background = '#d4edda';
+                        resultDiv.style.border = '1px solid #c3e6cb';
+                    }
+                });
+            } catch (error) {
+                resultDiv.textContent = `Error: ${error.message}`;
+                resultDiv.style.background = '#f8d7da';
+                resultDiv.style.border = '1px solid #f5c6cb';
+            }
+        }
+
+        async function removeLottieAnimation() {
+            const boxId = document.getElementById('lottieBoxId').value;
+            const resultDiv = document.getElementById('lottieResult');
+            
+            if (!boxId) {
+                resultDiv.textContent = 'Please enter a box ID';
+                resultDiv.style.background = '#fff3cd';
+                resultDiv.style.border = '1px solid #ffeaa7';
+                return;
+            }
+            
+            try {
+                // Open canvas in new window and remove Lottie animation
+                const canvasWindow = window.open('http://localhost:3001', '_blank');
+                canvasWindow.addEventListener('load', () => {
+                    if (canvasWindow.canvasBoard) {
+                        canvasWindow.canvasBoard.removeLottieAnimation(boxId);
+                        resultDiv.textContent = `Lottie animation removed from box ${boxId}`;
+                        resultDiv.style.background = '#d4edda';
+                        resultDiv.style.border = '1px solid #c3e6cb';
+                    }
+                });
+            } catch (error) {
+                resultDiv.textContent = `Error: ${error.message}`;
+                resultDiv.style.background = '#f8d7da';
+                resultDiv.style.border = '1px solid #f5c6cb';
+            }
+        }
+    </script>
+</body>
+</html>

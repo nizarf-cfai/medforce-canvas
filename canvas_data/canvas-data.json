@@ -1,0 +1,619 @@
+{
+  "boxes": [
+    {
+      "id": "EHR-source",
+      "x": 100,
+      "y": 100,
+      "title": "EHR Source",
+      "content": "EHR-ID Reference",
+      "color": "#FAFAFA",
+      "items": [
+        {
+          "id": 1,
+          "text": "EHR-MC-001001-20240215-01",
+          "status": "active",
+          "priority": "normal"
+        },
+        {
+          "id": 2,
+          "text": "EHR-MC-001001-20240620-01",
+          "status": "active",
+          "priority": "normal"
+        }
+      ]
+    },
+    {
+      "id": "LABS-source",
+      "x": 500,
+      "y": 100,
+      "title": "LABS Source",
+      "content": "LABS-ID Reference",
+      "color": "#FAFAFA",
+      "items": [
+        {
+          "id": 1,
+          "text": "LABS-MC-001001-20240215-LFT",
+          "status": "active",
+          "priority": "normal"
+        }
+      ]
+    },
+    {
+      "id": "BigHand-source",
+      "x": 900,
+      "y": 100,
+      "title": "BigHand Source",
+      "content": "BigHand-ID Reference",
+      "color": "#FAFAFA",
+      "items": [
+        {
+          "id": 1,
+          "text": "BH-MC-001001-20241105-CLINLET",
+          "status": "active",
+          "priority": "normal"
+        }
+      ]
+    },
+    {
+      "id": "ICE-source",
+      "x": 1300,
+      "y": 100,
+      "title": "ICE Source",
+      "content": "ICE-ID Reference",
+      "color": "#FAFAFA",
+      "items": [
+        {
+          "id": 1,
+          "text": "ICE-MC-001001-20240215-ROUTINE",
+          "status": "active",
+          "priority": "normal"
+        }
+      ]
+    },
+    {
+      "id": "Nervecentre-source",
+      "x": 1700,
+      "y": 100,
+      "title": "Nervecentre Source",
+      "content": "Nervecentre-ID Reference",
+      "color": "#FAFAFA",
+      "items": [
+        {
+          "id": 1,
+          "text": "NC-MC-001001-20260201-NEWS2-1430",
+          "status": "active",
+          "priority": "normal"
+        }
+      ]
+    },
+    {
+      "id": "Viper-source",
+      "x": 2100,
+      "y": 100,
+      "title": "Viper Source",
+      "content": "Viper-ID Reference",
+      "color": "#FAFAFA",
+      "items": [
+        {
+          "id": 1,
+          "text": "VIPER-MC-001001-20250825-SUMMARY",
+          "status": "active",
+          "priority": "normal"
+        }
+      ]
+    },
+    {
+      "id": "VueExplore-source",
+      "x": 2500,
+      "y": 100,
+      "title": "VueExplore Source",
+      "content": "VueExplore-ID Reference",
+      "color": "#FAFAFA",
+      "items": [
+        {
+          "id": 1,
+          "text": "VUE-MC-001001-20250510-US-ABD",
+          "status": "active",
+          "priority": "normal"
+        }
+      ]
+    },
+    {
+      "id": "cat-high",
+      "x": 3100,
+      "y": 3100,
+      "title": "High Risk",
+      "content": "High Risk Patients",
+      "color": "#FFE5E5",
+      "items": [
+        {
+          "id": 1,
+          "text": "John Smith",
+          "status": "active",
+          "priority": "high"
+        },
+        {
+          "id": 2,
+          "text": "Sarah Johnson",
+          "status": "active",
+          "priority": "high"
+        },
+        {
+          "id": 3,
+          "text": "Mike Davis",
+          "status": "active",
+          "priority": "high"
+        },
+        {
+          "id": 4,
+          "text": "Lisa Brown",
+          "status": "active",
+          "priority": "high"
+        }
+      ]
+    },
+    {
+      "id": "cat-medium",
+      "x": 3500,
+      "y": 3100,
+      "title": "Medium Risk",
+      "content": "Medium Risk Patients",
+      "color": "#FFEBDD",
+      "items": [
+        {
+          "id": 1,
+          "text": "Emily Carter",
+          "status": "active",
+          "priority": "medium"
+        },
+        {
+          "id": 2,
+          "text": "Daniel Wilson",
+          "status": "active",
+          "priority": "medium"
+        },
+        {
+          "id": 3,
+          "text": "Olivia Martinez",
+          "status": "active",
+          "priority": "medium"
+        },
+        {
+          "id": 4,
+          "text": "William Davis",
+          "status": "active",
+          "priority": "medium"
+        }
+      ]
+    },
+    {
+      "id": "cat-low",
+      "x": 3900,
+      "y": 3100,
+      "title": "Low Risk",
+      "content": "Low Risk Patients",
+      "color": "#D4F7E6",
+      "items": [
+        {
+          "id": 1,
+          "text": "Robert Miller",
+          "status": "active",
+          "priority": "low"
+        },
+        {
+          "id": 2,
+          "text": "Emma Thompson",
+          "status": "active",
+          "priority": "low"
+        }
+      ]
+    },
+    {
+      "id": "data-analyst-1",
+      "x": 4300,
+      "y": 3100,
+      "title": "Data Analyst 1",
+      "content": "Retrieve EHR notes on patient by collecting longitudinal records stored under standardized filenames. The available files span from February 2024 through March 2026, representing multiple episodes of care. Specifically:\r\nEHR-MC-001001-20240215-01.txt documents an early consultation in February 2024.\r\nEHR-MC-001001-20240620-01.txt and EHR-MC-001001-20241105-01.txt capture follow-up visits later in 2024, showing progression and monitoring.\r\nEHR-MC-001001-20250120-01.txt and EHR-MC-001001-20250510-01.txt provide continuity into 2025, covering both routine review and specialist summary.\r\nEHR-MC-001001-20250825-01.txt contains a comprehensive mid-year assessment.\r\nEHR-MC-001001-20260201-01.txt and EHR-MC-001001-20260315-01.txt document the most recent encounters, including updated clinical observations.\r\nTogether, these files form a chronological trail of the patient’s healthcare journey, capturing notes from initial presentation through subsequent reviews and evaluations. By aggregating them, the system reconstructs a coherent timeline of the patient’s medical history for further analysis.",
+      "path": "content_txt/data_analyst_1.txt",
+      "color": "#FAFAFA",
+      "items": []
+    },
+    {
+      "id": "drug-watch",
+      "x": 100,
+      "y": 6100,
+      "title": "Drug Watch Agent",
+      "content": "Based on a meticulous review of the provided patient encounter notes and the specified drug list, the following patient has a documented history relevant to a medication on your list:\r\n\r\n**Patient:** A male patient with a Date of Birth of 1965-03-15, identified in the encounter note dated 2026-02-01 (Encounter ID: EHR-MC-001001-20260201-01).\r\n\r\n**Relevant Drug Information:**\r\nThis patient has a documented **allergy to Sulfonamides**, specifically noting SULFONAMIDES (hives) under the ALLERGIES section.\r\n\r\n**Explanation:**\r\nThe drug list includes **SULFASALAZINE**. Sulfasalazine is a medication classified as a sulfonamide. Therefore, a patient with a documented allergy to Sulfonamides is considered to have a history concerning for a reaction to Sulfasalazine. This necessitates caution, as administering Sulfasalazine or other sulfonamide-containing drugs could potentially elicit an allergic reaction, such as hives, as noted in the patient's history.\r\n",
+      "path": "content_txt/drug_watch.txt",
+      "color": "#FAFAFA",
+      "items": []
+    },
+    {
+      "id": "todo-213",
+      "x": 500,
+      "y": 6100,
+      "title": "To Do",
+      "content": "Diagnose drug watch list on patient",
+      "color": "#FAFAFA",
+      "items": [
+        {
+          "id": 1,
+          "text": "Process data from Data Analyst 1",
+          "status": "completed",
+          "priority": "high"
+        },
+        {
+          "id": 2,
+          "text": "Form timeline of patient's medical history",
+          "status": "active",
+          "priority": "medium",
+          "process": "analyzing"
+        },
+        {
+          "id": 3,
+          "text": "Run diagnostic on patient data",
+          "status": "active",
+          "priority": "medium",
+          "process": "processing"
+        }
+      ]
+    },
+    {
+      "id": "sales-analytics",
+      "x": 7100,
+      "y": 3100,
+      "title": "Sales Analytics",
+      "content": "Weekly sales performance",
+      "color": "#E5F3FF",
+      "items": [],
+      "chart": {
+        "type": "bar",
+        "config": {
+          "xAxis": {
+            "type": "category",
+            "data": [
+              "Mon",
+              "Tue",
+              "Wed",
+              "Thu",
+              "Fri",
+              "Sat",
+              "Sun"
+            ]
+          },
+          "yAxis": {
+            "type": "value"
+          },
+          "series": [
+            {
+              "data": [
+                120,
+                200,
+                150,
+                80,
+                70,
+                110,
+                130
+              ],
+              "type": "bar"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "trend-analysis",
+      "x": 7500,
+      "y": 3100,
+      "title": "Trend Analysis",
+      "content": "Monthly growth trends",
+      "color": "#FFE5E5",
+      "items": [],
+      "chart": {
+        "type": "bar",
+        "config": {
+          "xAxis": {
+            "type": "category",
+            "data": [
+              "Jan",
+              "Feb",
+              "Mar",
+              "Apr",
+              "May",
+              "Jun",
+              "Jul",
+              "Aug"
+            ]
+          },
+          "yAxis": {
+            "type": "value"
+          },
+          "series": [
+            {
+              "data": [
+                820,
+                932,
+                901,
+                934,
+                1290,
+                1330,
+                1320,
+                1200
+              ],
+              "type": "bar"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "performance-metrics",
+      "x": 7900,
+      "y": 3100,
+      "title": "Performance Metrics",
+      "content": "System performance data",
+      "color": "#E5FFE5",
+      "items": [],
+      "chart": {
+        "type": "bar",
+        "config": {
+          "xAxis": {
+            "type": "category",
+            "data": [
+              "CPU",
+              "Memory",
+              "Disk",
+              "Network",
+              "Available"
+            ]
+          },
+          "yAxis": {
+            "type": "value"
+          },
+          "series": [
+            {
+              "data": [
+                335,
+                310,
+                234,
+                135,
+                1548
+              ],
+              "type": "bar"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "1",
+      "x": 100,
+      "y": 3100,
+      "title": "Patient List",
+      "content": "Emergency Department",
+      "color": "#FFE5E5",
+      "items": [
+        {
+          "id": 1,
+          "text": "John Smith - Chest Pain",
+          "status": "active",
+          "priority": "high"
+        },
+        {
+          "id": 2,
+          "text": "Sarah Johnson - Fever",
+          "status": "active",
+          "priority": "medium"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "x": 500,
+      "y": 3100,
+      "title": "Surgery Ward",
+      "content": "Scheduled Procedures",
+      "color": "#E5F3FF",
+      "items": [
+        {
+          "id": 3,
+          "text": "Mike Davis - Appendectomy",
+          "status": "active",
+          "priority": "high"
+        },
+        {
+          "id": 4,
+          "text": "Lisa Brown - Gallbladder",
+          "status": "completed",
+          "priority": "medium"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "x": 900,
+      "y": 3100,
+      "title": "Third Box",
+      "content": "Try focusing on me!",
+      "color": "#E5FFE5"
+    },
+    {
+      "id": "animated-gem",
+      "x": 1300,
+      "y": 3100,
+      "title": "Animated Gem",
+      "content": "Beautiful Lottie animation",
+      "color": "#FFE5F5",
+      "items": [],
+      "lottie": {
+        "type": "animation",
+        "config": {
+          "path": "/canvas_data/lottie_gem.json",
+          "loop": true,
+          "autoplay": true
+        }
+      }
+    },
+    {
+      "id": "1758735586189",
+      "x": 1800,
+      "y": 3050,
+      "title": "To Do: Perform Analysis of Patient John Smith",
+      "content": "This task involves gathering and analyzing data related to patient John Smith's risk of liver adverse events.",
+      "color": "#E3F2FD",
+      "items": [
+        {
+          "id": 1,
+          "text": "Collect medical history for John Smith",
+          "status": "pending",
+          "priority": "medium"
+        },
+        {
+          "id": 2,
+          "text": "Review current medications prescribed to John Smith",
+          "status": "pending",
+          "priority": "medium"
+        },
+        {
+          "id": 3,
+          "text": "Analyze previous lab results related to liver function",
+          "status": "pending",
+          "priority": "medium"
+        },
+        {
+          "id": 4,
+          "text": "Consult with relevant specialists if necessary",
+          "status": "pending",
+          "priority": "medium"
+        },
+        {
+          "id": 5,
+          "text": "Document findings and recommendations based on analysis",
+          "status": "pending",
+          "priority": "medium"
+        }
+      ],
+      "chart": null,
+      "lottie": null,
+      "path": null
+    },
+    {
+      "id": "1758736527097",
+      "x": 2150,
+      "y": 3050,
+      "title": "To Do: Perform Analysis of Sarah Johnson",
+      "content": "This analysis will gather relevant patient data and assess risk factors associated with liver arthritis.",
+      "color": "#E3F2FD",
+      "items": [
+        {
+          "id": 1,
+          "text": "Collect Sarah Johnson's medical history and current health status.",
+          "status": "pending",
+          "priority": "medium"
+        },
+        {
+          "id": 2,
+          "text": "Review any previous lab results related to liver function and arthritis.",
+          "status": "pending",
+          "priority": "medium"
+        },
+        {
+          "id": 3,
+          "text": "Evaluate current medications and potential interactions.",
+          "status": "pending",
+          "priority": "medium"
+        },
+        {
+          "id": 4,
+          "text": "Gather lifestyle information (diet, exercise, alcohol use) that may affect liver health.",
+          "status": "pending",
+          "priority": "medium"
+        },
+        {
+          "id": 5,
+          "text": "Consult with specialists if necessary for further insights.",
+          "status": "pending",
+          "priority": "medium"
+        },
+        {
+          "id": 6,
+          "text": "Compile findings into a comprehensive report.",
+          "status": "pending",
+          "priority": "medium"
+        },
+        {
+          "id": 7,
+          "text": "Discuss findings with the healthcare team for further action.",
+          "status": "pending",
+          "priority": "medium"
+        }
+      ],
+      "chart": null,
+      "lottie": null,
+      "path": null
+    }
+  ],
+  "connections": [
+    {
+      "id": "conn-123",
+      "from": {
+        "boxId": "EHR-source",
+        "side": "bottom"
+      },
+      "to": {
+        "boxId": "data-analyst-1",
+        "side": "top"
+      }
+    },
+    {
+      "id": "conn-1234",
+      "from": {
+        "boxId": "data-analyst-1",
+        "side": "bottom"
+      },
+      "to": {
+        "boxId": "drug-watch",
+        "side": "top"
+      }
+    },
+    {
+      "id": "conn-1",
+      "from": {
+        "boxId": "1",
+        "side": "right"
+      },
+      "to": {
+        "boxId": "2",
+        "side": "left"
+      }
+    },
+    {
+      "id": "conn-2",
+      "from": {
+        "boxId": "2",
+        "side": "bottom"
+      },
+      "to": {
+        "boxId": "3",
+        "side": "top"
+      }
+    },
+    {
+      "id": "conn-1758642553755",
+      "from": {
+        "boxId": "3",
+        "side": "left"
+      },
+      "to": {
+        "boxId": "1",
+        "side": "bottom"
+      }
+    }
+  ],
+  "viewport": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0
+  },
+  "activeBox": "1758736527097"
+}

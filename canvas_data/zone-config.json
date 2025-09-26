@@ -1,0 +1,64 @@
+{
+  "zones": [
+    {
+      "name": "system-zone",
+      "label": "System Zone",
+      "x": 0,
+      "y": 0,
+      "width": 10000,
+      "height": 3000,
+      "color": "#4CAF50",
+      "description": "System-level components and monitoring"
+    },
+    {
+      "name": "patient-zone",
+      "label": "Patient Zone",
+      "x": 3000,
+      "y": 3000,
+      "width": 4000,
+      "height": 3000,
+      "color": "#2196F3",
+      "description": "Patient data and information"
+    },
+    {
+      "name": "diagnostic-zone",
+      "label": "Diagnostic Zone",
+      "x": 0,
+      "y": 6000,
+      "width": 10000,
+      "height": 3000,
+      "color": "#FF9800",
+      "description": "Diagnostic tools and results"
+    },
+    {
+      "name": "patient-action-zone",
+      "label": "Patient Action Zone",
+      "x": 7000,
+      "y": 3000,
+      "width": 3000,
+      "height": 3000,
+      "color": "#9C27B0",
+      "description": "Patient actions and workflows"
+    },
+    {
+      "name": "planning-zone",
+      "label": "Planning Zone",
+      "x": 0,
+      "y": 3000,
+      "width": 3000,
+      "height": 3000,
+      "color": "#F44336",
+      "description": "Planning and strategy"
+    }
+  ],
+  "settings": {
+    "borderWidth": 3,
+    "borderStyle": "solid",
+    "backgroundOpacity": 40,
+    "borderRadius": 8,
+    "labelFontSize": 12,
+    "labelFontWeight": "bold",
+    "labelPadding": "2px 6px",
+    "labelBackgroundColor": "rgba(255, 255, 255, 0.8)"
+  }
+}

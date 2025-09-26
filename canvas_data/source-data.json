@@ -1,0 +1,123 @@
+{
+  "boxes": [
+    {
+      "id": "EHR-source",
+      "x": 100,
+      "y": 700,
+      "title": "EHR Source",
+      "content": "EHR-ID Reference",
+      "color": "#FAFAFA",
+      "items": [
+        {
+          "id": 1,
+          "text": "EHR-MC-001001-20240215-01",
+          "status": "active",
+          "priority": "normal"
+        },
+        {
+          "id": 2,
+          "text": "EHR-MC-001001-20240620-01",
+          "status": "active",
+          "priority": "normal"
+        }
+      ]
+    },
+    {
+      "id": "LABS-source",
+      "x": 400,
+      "y": 700,
+      "title": "LABS Source",
+      "content": "LABS-ID Reference",
+      "color": "#FAFAFA",
+      "items": [
+        {
+          "id": 1,
+          "text": "LABS-MC-001001-20240215-LFT",
+          "status": "active",
+          "priority": "normal"
+        }
+      ]
+    },
+    {
+      "id": "BigHand-source",
+      "x": 700,
+      "y": 700,
+      "title": "BigHand Source",
+      "content": "BigHand-ID Reference",
+      "color": "#FAFAFA",
+      "items": [
+        {
+          "id": 1,
+          "text": "BH-MC-001001-20241105-CLINLET",
+          "status": "active",
+          "priority": "normal"
+        }
+      ]
+    },
+    {
+      "id": "ICE-source",
+      "x": 1000,
+      "y": 700,
+      "title": "ICE Source",
+      "content": "ICE-ID Reference",
+      "color": "#FAFAFA",
+      "items": [
+        {
+          "id": 1,
+          "text": "ICE-MC-001001-20240215-ROUTINE",
+          "status": "active",
+          "priority": "normal"
+        }
+      ]
+    },
+    {
+      "id": "Nervecentre-source",
+      "x": 1300,
+      "y": 700,
+      "title": "Nervecentre Source",
+      "content": "Nervecentre-ID Reference",
+      "color": "#FAFAFA",
+      "items": [
+        {
+          "id": 1,
+          "text": "NC-MC-001001-20260201-NEWS2-1430",
+          "status": "active",
+          "priority": "normal"
+        }
+      ]
+    },
+    {
+      "id": "Viper-source",
+      "x": 1600,
+      "y": 700,
+      "title": "Viper Source",
+      "content": "Viper-ID Reference",
+      "color": "#FAFAFA",
+      "items": [
+        {
+          "id": 1,
+          "text": "VIPER-MC-001001-20250825-SUMMARY",
+          "status": "active",
+          "priority": "normal"
+        }
+      ]
+    },
+    {
+      "id": "VueExplore-source",
+      "x": 1900,
+      "y": 700,
+      "title": "VueExplore Source",
+      "content": "VueExplore-ID Reference",
+      "color": "#FAFAFA",
+      "items": [
+        {
+          "id": 1,
+          "text": "VUE-MC-001001-20250510-US-ABD",
+          "status": "active",
+          "priority": "normal"
+        }
+      ]
+    }
+  ],
+  "connections": []
+}

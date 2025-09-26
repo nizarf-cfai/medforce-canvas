@@ -1,0 +1,96 @@
+{
+  "boxes": [
+    {
+      "id": "cat-high",
+      "x": 1000,
+      "y": 100,
+      "title": "High Risk",
+      "content": "High Risk Patients",
+      "color": "#FFE5E5",
+      "items": [
+        {
+          "id": 1,
+          "text": "John Smith",
+          "status": "active",
+          "priority": "high"
+        },
+        {
+          "id": 2,
+          "text": "Sarah Johnson",
+          "status": "active",
+          "priority": "high"
+        },
+        {
+          "id": 3,
+          "text": "Mike Davis",
+          "status": "active",
+          "priority": "high"
+        },
+        {
+          "id": 4,
+          "text": "Lisa Brown",
+          "status": "active",
+          "priority": "high"
+        }
+      ]
+    },
+    {
+      "id": "cat-medium",
+      "x": 1000,
+      "y": 300,
+      "title": "Medium Risk",
+      "content": "Medium Risk Patients",
+      "color": "#FFEBDD",
+      "items": [
+        {
+          "id": 1,
+          "text": "Emily Carter",
+          "status": "active",
+          "priority": "medium"
+        },
+        {
+          "id": 2,
+          "text": "Daniel Wilson",
+          "status": "active",
+          "priority": "medium"
+        },
+        {
+          "id": 3,
+          "text": "Olivia Martinez",
+          "status": "active",
+          "priority": "medium"
+        },
+        {
+          "id": 4,
+          "text": "William Davis",
+          "status": "active",
+          "priority": "medium"
+        }
+      ]
+    },
+    {
+      "id": "cat-low",
+      "x": 1000,
+      "y": 500,
+      "title": "Low Risk",
+      "content": "Low Risk Patients",
+      "color": "#D4F7E6",
+      "items": [
+        {
+          "id": 1,
+          "text": "Robert Miller",
+          "status": "active",
+          "priority": "low"
+        },
+        {
+          "id": 2,
+          "text": "Emma Thompson",
+          "status": "active",
+          "priority": "low"
+        }
+      ]
+    }
+  ],
+  "connections": [
+  ]
+}
